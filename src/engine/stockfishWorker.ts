@@ -52,7 +52,11 @@ export class Stockfish19LiteEngine {
 
     this.readyPromise = new Promise<void>((resolve, reject) => {
       try {
-        const worker = new Worker('/engines/stockfish-19-lite-single.js');
+        // Resolved against the deployed base URL so the engine also loads from a
+        // GitHub Pages project site (e.g. /cadence-chess/) instead of only from "/".
+        const worker = new Worker(
+          `${import.meta.env.BASE_URL}engines/stockfish-19-lite-single.js`
+        );
         this.worker = worker;
 
         let uciOk = false;

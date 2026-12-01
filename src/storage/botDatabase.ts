@@ -82,7 +82,8 @@ export function subscribeLocalSqliteSync(
 function getSqlModule(): Promise<SqlJsStatic> {
   if (!sqlModulePromise) {
     sqlModulePromise = initSqlJs({
-      locateFile: () => '/wasm/sql-wasm.wasm',
+      // Base-aware so the WASM binary resolves on subpath deployments (GitHub Pages).
+      locateFile: () => `${import.meta.env.BASE_URL}wasm/sql-wasm.wasm`,
     });
   }
   return sqlModulePromise;

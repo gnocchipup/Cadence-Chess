@@ -6,6 +6,10 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative base keeps the build portable between GitHub Pages project sites
+    // (`/<repo>/`), user/org pages (`/`) and any static host. Override with
+    // BASE_PATH if you ever need an absolute root (e.g. BASE_PATH=/cadence-chess/).
+    base: process.env.BASE_PATH || './',
     plugins: [
       react(),
       tailwindcss(),
