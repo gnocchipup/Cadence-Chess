@@ -1,0 +1,6 @@
+{
+  "name": "Cadence Chess",
+  "description": "Front-end chess club and human-like bot studio powered by Stockfish 19 WASM Lite, binprop motif profiling, Polyglot opening books, and dual-stage tournament time controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
