@@ -1,8 +1,18 @@
+# Dependencies & build output
 node_modules/
 build/
 dist/
 coverage/
+
+# OS / logs / env
 .DS_Store
 *.log
 .env*
 !.env.example
+
+# AI Studio scratch space (session screenshots + internal session directory).
+# Not part of the shipped app - public/assets/aistudio holds the files we keep.
+.aistudio/
+
+# Agent / assistant tooling config (local editor state, not project source)
+.clinerules/
